@@ -18,9 +18,11 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 100
+    mem_limit: 256m
+    memswap_limit: 256m
     healthcheck:
       test: ["CMD-SHELL", "canyon --version && test -w /data"]
-      interval: 30s
+      interval: 5m
       timeout: 3s
       retries: 3
       start_period: 5s
